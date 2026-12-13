@@ -97,28 +97,28 @@ export function drawLedger(ctx, G) {
   for (const c of catches) {
     const sp = SPECIES.find((s) => s.id === c.species);
     ctx.fillText(`${sp ? sp.name : c.species} ${c.weight.toFixed(1)}kg ${c.value}c`, x + 12, yy);
-    yy += 18;
+    yy += 14;
   }
-  yy += 6;
+  yy += 4;
   ctx.font = `bold 15px ${FONT}`;
-  ctx.fillText(`Day total: ${G.ledger ? G.ledger.dayTotals[G.day - 1] || 0 : 0}`, x + 12, yy); yy += 20;
-  ctx.fillText(`Perfects: ${G.perfects || 0}`, x + 12, yy); yy += 20;
+  ctx.fillText(`Day total: ${G.ledger ? G.ledger.dayTotals[G.day - 1] || 0 : 0}`, x + 12, yy); yy += 18;
+  ctx.fillText(`Perfects: ${G.perfects || 0}`, x + 12, yy);     yy += 16;
   const quota = QUOTAS[G.day - 1] || 120;
-  ctx.fillText(`Quota: ${G.todayValue}/${quota}`, x + 12, yy); yy += 16;
+  ctx.fillText(`Quota: ${G.todayValue}/${quota}`, x + 12, yy); yy += 14;
   ctx.fillStyle = '#333';
   ctx.fillRect(x + 12, yy, w - 24, 8);
   ctx.fillStyle = PALETTE.accent;
   ctx.fillRect(x + 12, yy, (w - 24) * Math.min(1, G.todayValue / quota), 8);
-  yy += 20;
+  yy += 16;
   ctx.fillStyle = PALETTE.paperInk;
   ctx.font = `bold 14px ${FONT}`;
-  ctx.fillText('LOGBOOK', x + 12, yy); yy += 18;
+  ctx.fillText('LOGBOOK', x + 12, yy); yy += 16;
   ctx.font = `12px ${FONT}`;
   const entries = SPECIES.map((sp) => ({ id: sp.id, name: sp.name, discovered: G.ledger.discovered.has(sp.id), bestWeight: G.ledger.bestWeight[sp.id] }));
   for (const e of entries) {
     ctx.fillStyle = e.discovered ? '#2a1f14' : '#9a8a6a';
     ctx.fillText(e.discovered ? `${e.name} ${e.bestWeight ? e.bestWeight.toFixed(1)+'kg' : ''}` : '?', x + 12, yy);
-    yy += 16;
+    yy += 14;
   }
   yy += 6;
   // best catch card
@@ -133,57 +133,47 @@ export function drawLedger(ctx, G) {
     ctx.fillText('BEST CATCH', x+18, yy+4);
     ctx.font = `bold 14px ${FONT}`;
     ctx.fillText(`${sp?sp.name:best.species} ${best.weight.toFixed(1)}kg  ${best.value}c`, x+18, yy+22);
-    yy += 52;
+    yy += 48;
   }
   // species value table
   ctx.fillStyle = PALETTE.paperInk;
   ctx.font = `bold 12px ${FONT}`;
-  ctx.fillText('SPECIES VALUES', x+12, yy); yy += 14;
+  ctx.fillText('SPECIES VALUES', x+12, yy); yy += 12;
   ctx.font = `11px ${FONT}`;
   for (const sp of SPECIES) {
     if (G.ledger.discovered.has(sp.id)) {
       ctx.fillText(`${sp.name}: ${sp.value}c`, x+12, yy);
-      yy += 13;
+      yy += 12;
     }
   }
   yy += 4;
   ctx.fillStyle = PALETTE.paperInk;
   ctx.font = `bold 12px ${FONT}`;
-  ctx.fillText('CONTROLS', x + 12, yy); yy += 14;
-  ctx.font = `11px ${FONT}`;
+  ctx.fillText('CONTROLS', x + 12, yy); yy += 12;
+  ctx.font = `10px ${FONT}`;
   const controls = ['Hold Space/click cast', 'W/S sink/raise bait', 'A/D move dock', 'Space reel, Shift slack', 'B shop, M mute, R restart'];
-  for (const c of controls) { ctx.fillText(c, x + 12, yy); yy += 13; }
+  for (const c of controls) { ctx.fillText(c, x + 12, yy); yy += 12; }
   yy += 4;
   ctx.fillStyle = '#5a4a2a';
   ctx.font = `12px ${FONT}`;
-  ctx.fillText('Buy upgrades with B (pauses)', x + 12, yy); yy += 14;
-  ctx.fillText('L toggles ledger focus', x + 12, yy); yy += 16;
+  ctx.fillText('Buy upgrades with B (pauses)', x + 12, yy); yy += 12;
+  ctx.fillText('L toggles ledger focus', x + 12, yy); yy += 12;
   ctx.fillStyle = PALETTE.paperInk;
   ctx.font = `bold 12px ${FONT}`;
-  ctx.fillText('BAIT KEYS', x + 12, yy); yy += 14;
-  ctx.font = `11px ${FONT}`;
+  ctx.fillText('BAIT KEYS', x + 12, yy); yy += 12;
+  ctx.font = `10px ${FONT}`;
   for (let i = 0; i < 4; i++) {
-    ctx.fillText(`${i+1}: ${['Worm','Spinner','Glow grub','Bread'][i]}`, x + 12, yy); yy += 13;
+    ctx.fillText(`${i+1}: ${['Worm','Spinner','Glow grub','Bread'][i]}`, x + 12, yy); yy += 10;
   }
   yy += 6;
   ctx.fillStyle = '#5a4a2a';
   ctx.font = `11px ${FONT}`;
-  ctx.fillText('Next shop: between days', x + 12, yy); yy += 13;
-  ctx.fillText('Endless dusk, endless fish.', x + 12, yy); yy += 16;
+  ctx.fillText('Next shop: between days', x + 12, yy); yy += 12;
+  ctx.fillText('Endless dusk, endless fish.', x + 12, yy); yy += 12;
   ctx.fillStyle = PALETTE.paperInk;
   ctx.font = `bold 12px ${FONT}`;
-  ctx.fillText('TIPS', x + 12, yy); yy += 14;
-  ctx.font = `11px ${FONT}`;
-  const tips = ['Green tension = safe reel', 'Red = snap risk', 'Slack lowers tension', 'Perfect = +25% value', 'Lantern reveals deep fish'];
-  for (const t of tips) { ctx.fillText(t, x + 12, yy); yy += 13; }
-  yy += 6;
-  ctx.fillStyle = PALETTE.paperInk;
-  ctx.font = `bold 12px ${FONT}`;
-  ctx.fillText('BANDS', x + 12, yy); yy += 14;
-  ctx.font = `11px ${FONT}`;
-  ctx.fillText('SUNLIT: perch, pike, eel', x + 12, yy); yy += 13;
-  ctx.fillText('REEDS: bass, catfish, carp', x + 12, yy); yy += 13;
-  ctx.fillText('DEEP: stonefish, eye, lunker', x + 12, yy); yy += 13;
+  ctx.fillText('SHOP: press B', x + 12, yy); yy += 12;
+
 }
 
 export function drawShop(ctx, G) {
@@ -257,13 +247,6 @@ export function drawTitle(ctx, G) {
   for (let x = 20; x < FIELD.width; x += 50) {
     ctx.fillRect(x, 470, 4, 40);
   }
-  // drawn fish silhouettes
-  ctx.fillStyle = '#ffd27f';
-  ctx.beginPath(); ctx.ellipse(200, 320, 26, 12, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#7cffb2';
-  ctx.beginPath(); ctx.ellipse(320, 320, 14, 16, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#7c4dff';
-  ctx.beginPath(); ctx.ellipse(900, 560, 30, 13, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#fff';
   ctx.font = `bold 64px ${FONT}`;
   ctx.textAlign = 'center';
