@@ -16,8 +16,8 @@ export function stageShot(name, G) {
     G.coins = 320;
     G.todayValue = 0;
     G.timeLeft = 100;
-    // populate ledger day1
-    G.ledger.dayTotals[0] = 186;
+    // populate ledger day1 consistent with coins
+    G.ledger.dayTotals[0] = 320;
     G.ledger.discovered = new Set(['sun_minnow','reed_perch','bluegill','skitter','reed_eel','marsh_carp']);
     G.ledger.bestWeight = { sun_minnow: 0.4, reed_perch: 1.1, bluegill: 0.7 };
     G.ledger.catches = [
@@ -40,8 +40,10 @@ export function stageShot(name, G) {
     G.day = 3;
     G.catches = 11;
     G.totalValue = 784;
+    G.todayValue = 284;
     G.perfects = 3;
     G.ledger.discovered = new Set(SPECIES.map((s) => s.id));
+    G.ledger.dayTotals[2] = 284;
     G.grade = 'A';
     return { screen: SCREEN_RESULTS, best: 0 };
   }
@@ -70,7 +72,7 @@ export function stageShot(name, G) {
   f.tension = 0.38;
   f.fish = fish;
   G.fight = f;
-  G.fisherX = 300;
+  G.fisherX = 220;
   G.cast.phase = 'idle';
   return { screen: SCREEN_PLAY, best: 0 };
 }
