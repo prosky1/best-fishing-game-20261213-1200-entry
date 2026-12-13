@@ -4,33 +4,33 @@ import { PALETTE } from './config.js';
 import { SPECIES, speciesById } from './species.js';
 
 export function drawWater(ctx, G) {
-  // dusk sky
-  const grad = ctx.createLinearGradient(0, 0, 0, 260);
+  // sky band y58-190
+  const grad = ctx.createLinearGradient(0, 58, 0, 190);
   grad.addColorStop(0, '#2a1b3d');
   grad.addColorStop(0.6, '#6b3a4a');
   grad.addColorStop(1, '#f28c5a');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, FIELD.width, 260);
+  ctx.fillRect(0, 58, FIELD.width, 132);
   // low sun
   ctx.fillStyle = '#ffd27f';
   ctx.beginPath();
-  ctx.arc(980, 150, 52, 0, Math.PI * 2);
+  ctx.arc(980, 120, 44, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = 'rgba(255,210,127,0.25)';
   ctx.beginPath();
-  ctx.arc(980, 150, 80, 0, Math.PI * 2);
+  ctx.arc(980, 120, 70, 0, Math.PI * 2);
   ctx.fill();
   // distant treeline
   ctx.fillStyle = '#1a0f2a';
   for (let x = 0; x < FIELD.width; x += 30) {
     const h = 30 + (x * 13 % 40);
-    ctx.fillRect(x, 230 - h, 28, h);
+    ctx.fillRect(x, 190 - h, 28, h);
   }
-  // dock strip
+  // dock planks at y~175
   ctx.fillStyle = PALETTE.dock;
-  ctx.fillRect(0, 62, FIELD.width, 26);
+  ctx.fillRect(0, 168, FIELD.width, 24);
   ctx.fillStyle = PALETTE.dockLight;
-  for (let x = 0; x < FIELD.width; x += 36) ctx.fillRect(x + 3, 64, 30, 22);
+  for (let x = 0; x < FIELD.width; x += 36) ctx.fillRect(x + 3, 170, 30, 20);
 
   // water bands
   for (const b of BANDS) {
@@ -252,29 +252,38 @@ export function drawFisher(ctx, G) {
   const fx = G.fisherX || 220;
   const tension = G.fight ? G.fight.tension : 0;
   const bend = tension * 22;
-  // dock post
+  const feetY = 175;
+  // lantern post
   ctx.fillStyle = PALETTE.dockLight;
-  ctx.fillRect(fx - 6, 30, 12, 50);
-  // fisher body (bigger)
+  ctx.fillRect(fx - 90, 120, 8, 55);
+  ctx.fillStyle = '#ffd27f';
+  ctx.shadowColor = '#ffd27f'; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.arc(fx - 86, 118, 6, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  // fisher (110px tall)
   ctx.fillStyle = PALETTE.fisher;
-  ctx.fillRect(fx - 18, 10, 36, 46);
+  ctx.fillRect(fx - 16, feetY - 78, 32, 52); // torso
+  ctx.fillRect(fx - 12, feetY - 26, 12, 26); // left leg
+  ctx.fillRect(fx + 0, feetY - 26, 12, 26); // right leg
+  ctx.fillStyle = PALETTE.fisher;
+  ctx.beginPath(); ctx.arc(fx, feetY - 92, 16, 0, Math.PI*2); ctx.fill(); // head
   // hat
   ctx.fillStyle = PALETTE.hat;
-  ctx.fillRect(fx - 24, 2, 48, 12);
-  ctx.fillRect(fx - 12, -8, 24, 12);
+  ctx.fillRect(fx - 22, feetY - 108, 44, 12);
+  ctx.fillRect(fx - 10, feetY - 118, 20, 12);
   // arm
   ctx.strokeStyle = PALETTE.fisher;
   ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.moveTo(fx + 14, 24);
-  ctx.lineTo(fx + 44, 10 - bend);
+  ctx.moveTo(fx + 14, feetY - 52);
+  ctx.lineTo(fx + 44, feetY - 72 - bend);
   ctx.stroke();
   // rod
   ctx.strokeStyle = '#8a6a3a';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.moveTo(fx + 40, 12 - bend);
-  ctx.quadraticCurveTo(fx + 70, -10 - bend*1.5, fx + 110, -30 - bend*2);
+  ctx.moveTo(fx + 40, feetY - 74 - bend);
+  ctx.quadraticCurveTo(fx + 70, feetY - 96 - bend*1.5, fx + 110, feetY - 116 - bend*2);
   ctx.stroke();
 }
 
@@ -282,7 +291,7 @@ export function drawLine(ctx, G) {
   const fx = G.fisherX || 220;
   const tension = G.fight ? G.fight.tension : 0;
   const tipX = fx + 110;
-  const tipY = -30 - tension * 44;
+  const tipY = 59 - tension * 44;
   let endX, endY;
   if (G.fight && G.fight.fish) {
     endX = G.fight.fish.x;

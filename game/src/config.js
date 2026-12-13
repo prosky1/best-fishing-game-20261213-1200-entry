@@ -5,9 +5,9 @@ export const DAYS = 3;
 export const QUOTAS = [120, 220, 340];
 
 export const BANDS = [
-  { id: 0, name: 'SUNLIT', top: 90, bottom: 250, water: '#2b6f9f', water2: '#1f5a82' },
-  { id: 1, name: 'REEDS', top: 250, bottom: 430, water: '#1f4e72', water2: '#163a55' },
-  { id: 2, name: 'DEEP LEDGE', top: 430, bottom: 640, water: '#0f2a44', water2: '#071828' },
+  { id: 0, name: 'SUNLIT', top: 190, bottom: 360, water: '#2b6f9f', water2: '#1f5a82' },
+  { id: 1, name: 'REEDS', top: 360, bottom: 540, water: '#1f4e72', water2: '#163a55' },
+  { id: 2, name: 'DEEP LEDGE', top: 540, bottom: 720, water: '#0f2a44', water2: '#071828' },
 ];
 
 export const DOCK = { y: 78, height: 24, left: 80, right: 1200 };
